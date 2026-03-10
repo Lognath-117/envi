@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Renewable Energy Intelligence System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:url("images/background.jpg") no-repeat center center/cover;
+color:white;
+overflow-x:hidden;
+}
+
+.overlay{
+background:rgba(0,0,0,0.88);
+min-height:100vh;
+padding:40px;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+margin-bottom:60px;
+}
+
+.hero img{
+width:100%;
+max-height:400px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 40px #00f5a0;
+margin-bottom:30px;
+}
+
+h1{
+font-size:42px;
+background:linear-gradient(90deg,#00f5a0,#00d9f5);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:10px;
+}
+
+/* DASHBOARD */
+.dashboard{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:30px;
+width:220px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,255,200,0.4);
+text-align:center;
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 0 40px rgba(0,255,200,0.8);
+}
+
+.value{
+font-size:34px;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* NAV BUTTONS */
+.nav-buttons{
+margin-top:50px;
+text-align:center;
+}
+
+.nav-buttons a{
+display:inline-block;
+margin:10px 15px;
+padding:12px 25px;
+background:#00f5a0;
+color:black;
+font-weight:bold;
+border-radius:30px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.nav-buttons a:hover{
+background:white;
+transform:scale(1.1);
+}
+
+/* MAP */
+.map-section{
+margin-top:80px;
+text-align:center;
+}
+
+.map-section img{
+width:80%;
+max-width:900px;
+border-radius:20px;
+box-shadow:0 0 30px cyan;
+margin-top:20px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.map-section img:hover{
+transform:scale(1.05);
+}
+
+/* CALCULATOR */
+.calculator{
+margin-top:80px;
+text-align:center;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+width:200px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#00f5a0;
+color:black;
+font-weight:bold;
+cursor:pointer;
+margin-left:10px;
+}
+
+button:hover{
+background:white;
+}
+
+footer{
+margin-top:80px;
+text-align:center;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="hero">
+<img src="hero.jpg">
+<h1>🇮🇳 India Renewable Energy Intelligence System</h1>
+<p>National Renewable Energy Monitoring Dashboard</p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+<div class="card">Solar<div class="value" id="solar">0</div>GW</div>
+<div class="card">Wind<div class="value" id="wind">0</div>GW</div>
+<div class="card">Hydro<div class="value" id="hydro">0</div>GW</div>
+<div class="card">Nuclear<div class="value" id="nuclear">0</div>GW</div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons">
+<a href="solar.html">☀ Solar</a>
+<a href="wind.html">🌬 Wind</a>
+<a href="hydro.html">💧 Hydro</a>
+<a href="nuclear.html">⚛ Nuclear</a>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+<h2>Energy Dominance Map</h2>
+<a href="india.html">
+<img src="india.png" alt="India Map">
+</a>
+</div>
+
+<!-- PIE CHART -->
+<canvas id="energyChart" width="400" height="400" style="display:block;margin:40px auto;"></canvas>
+
+<!-- CARBON CALCULATOR -->
+<div class="calculator">
+<h2>Carbon Emission Calculator</h2>
+<input type="number" id="usage" placeholder="Monthly kWh">
+<button onclick="calculate()">Calculate</button>
+<p id="result"></p>
+</div>
+
+<footer>
+India Renewable Vision 2030 • Clean Energy Future
+</footer>
+
+</div>
+
+<script>
+
+/* ANIMATED COUNTERS */
+function animateValue(id,start,end,duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current>=end){clearInterval(timer);}
+},stepTime);
+}
+
+animateValue("solar",0,75,2000);
+animateValue("wind",0,45,2000);
+animateValue("hydro",0,50,2000);
+animateValue("nuclear",0,7,2000);
+
+/* PIE CHART WITH % + LEGEND */
+window.onload=function(){
+
+let canvas=document.getElementById("energyChart");
+let ctx=canvas.getContext("2d");
+
+let data=[75,45,50,7];
+let labels=["Solar","Wind","Hydro","Nuclear"];
+let colors=["orange","skyblue","cyan","lime"];
+
+let total=data.reduce((a,b)=>a+b,0);
+let startAngle=0;
+
+for(let i=0;i<data.length;i++){
+
+let sliceAngle=(data[i]/total)*2*Math.PI;
+
+ctx.fillStyle=colors[i];
+ctx.beginPath();
+ctx.moveTo(200,200);
+ctx.arc(200,200,150,startAngle,startAngle+sliceAngle);
+ctx.closePath();
+ctx.fill();
+
+let percent=((data[i]/total)*100).toFixed(1)+"%";
+
+let midAngle=startAngle+sliceAngle/2;
+let x=200+Math.cos(midAngle)*90;
+let y=200+Math.sin(midAngle)*90;
+
+ctx.fillStyle="black";
+ctx.font="bold 18px Arial";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillText(percent,x+2,y+2);
+
+ctx.fillStyle="white";
+ctx.fillText(percent,x,y);
+
+startAngle+=sliceAngle;
+}
+
+/* LEGEND */
+let legendY=20;
+for(let i=0;i<labels.length;i++){
+ctx.fillStyle=colors[i];
+ctx.fillRect(20,legendY,15,15);
+
+ctx.fillStyle="white";
+ctx.font="14px Arial";
+ctx.textAlign="left";
+ctx.fillText(labels[i],45,legendY+12);
+
+legendY+=25;
+}
+
+};
+
+/* CARBON CALCULATOR */
+function calculate(){
+let usage=document.getElementById("usage").value;
+let co2=usage*0.82;
+let trees=Math.round(co2/21);
+document.getElementById("result").innerText=
+"CO₂ Emitted: "+co2.toFixed(2)+" kg | Trees Needed: "+trees;
+}
+
+</script>
+
+</body>
+</html>

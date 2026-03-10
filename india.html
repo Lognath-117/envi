@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Energy Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:url("images/background.jpg") no-repeat center center/cover;
+color:white;
+}
+
+.overlay{
+background:rgba(0,0,0,0.9);
+min-height:100vh;
+padding:50px;
+}
+
+/* TITLE */
+h1{
+font-size:42px;
+text-align:center;
+background:linear-gradient(90deg,#00f5a0,#00d9f5);
+-webkit-background-clip:text;
+color:transparent;
+margin-bottom:40px;
+}
+
+/* SUMMARY */
+.summary{
+max-width:1000px;
+margin:0 auto 50px auto;
+font-size:18px;
+line-height:1.8;
+text-align:justify;
+}
+
+/* STATS GRID */
+.stats{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-bottom:60px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:30px;
+width:220px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,255,200,0.4);
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.1);
+box-shadow:0 0 40px rgba(0,255,200,0.8);
+}
+
+.value{
+font-size:34px;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* SECTION HEADINGS */
+.section{
+margin-top:60px;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:20px;
+color:#00f5a0;
+}
+
+/* LIST STYLE */
+ul{
+max-width:800px;
+margin:0 auto;
+font-size:18px;
+line-height:1.8;
+}
+
+/* BUTTON */
+.back-btn{
+display:block;
+text-align:center;
+margin-top:60px;
+}
+
+.back-btn a{
+padding:12px 25px;
+background:#00f5a0;
+color:black;
+font-weight:bold;
+border-radius:30px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.back-btn a:hover{
+background:white;
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>🇮🇳 India Renewable Energy Overview</h1>
+
+<div class="summary">
+India is one of the fastest-growing renewable energy markets in the world.
+With ambitious targets under its 2030 climate commitments, India aims to
+achieve 500 GW of non-fossil fuel energy capacity. Solar, wind, hydro,
+and nuclear energy form the backbone of India's clean energy transition.
+The country is investing heavily in infrastructure, grid modernization,
+and green hydrogen initiatives to become a global renewable leader.
+</div>
+
+<!-- NATIONAL CAPACITY -->
+<div class="stats">
+<div class="card">Solar<div class="value" id="solar">0</div>GW</div>
+<div class="card">Wind<div class="value" id="wind">0</div>GW</div>
+<div class="card">Hydro<div class="value" id="hydro">0</div>GW</div>
+<div class="card">Nuclear<div class="value" id="nuclear">0</div>GW</div>
+</div>
+
+<!-- LEADING STATES -->
+<div class="section">
+<h2>🔝 Leading States by Energy Type</h2>
+<ul>
+<li><b>Solar:</b> Rajasthan, Gujarat, Karnataka</li>
+<li><b>Wind:</b> Tamil Nadu, Gujarat, Maharashtra</li>
+<li><b>Hydro:</b> Himachal Pradesh, Uttarakhand, Arunachal Pradesh</li>
+<li><b>Nuclear:</b> Tamil Nadu, Maharashtra, Gujarat</li>
+</ul>
+</div>
+
+<!-- 2030 GOALS -->
+<div class="section">
+<h2>🎯 India Renewable Vision 2030</h2>
+<ul>
+<li>280 GW Solar Capacity Target</li>
+<li>140 GW Wind Capacity Target</li>
+<li>Green Hydrogen Development</li>
+<li>Smart Grid Modernization</li>
+<li>Reduction in Coal Dependency</li>
+<li>Net-Zero Emission Commitment by 2070</li>
+</ul>
+</div>
+
+<div class="back-btn">
+<a href="index.html">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
+<script>
+
+/* Animated Counters */
+function animateValue(id,start,end,duration){
+let obj=document.getElementById(id);
+let range=end-start;
+let current=start;
+let increment=1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let timer=setInterval(function(){
+current+=increment;
+obj.textContent=current;
+if(current>=end){clearInterval(timer);}
+},stepTime);
+}
+
+animateValue("solar",0,75,2000);
+animateValue("wind",0,45,2000);
+animateValue("hydro",0,50,2000);
+animateValue("nuclear",0,7,2000);
+
+</script>
+
+</body>
+</html>
